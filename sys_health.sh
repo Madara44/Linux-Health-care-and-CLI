@@ -17,6 +17,18 @@ check_memory() {
 	fi
 }
 
+# --- 2. Disk Check ---
+check_disk() {
+	echo "=== Disk Check ==="
+	DISK_SPC=$(df -h | egrep -v 'none | /dev | rootfs' | grep "/mnt/c" | awk '{print $5}' | tr -d %)
+
+	if [[ $DISK_SPC -lt $DISK_LIMIT ]]
+	then
+		echo "WARNING: Disk usage is above $DISK_LIMIT"
+	else
+		echo "Disk space is sufficient"
+	fi
+}
+
 check_memory
-
-
+check_disk
