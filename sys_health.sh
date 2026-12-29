@@ -50,10 +50,24 @@ archive_files() {
 
 
 
+
+
+# --- 4. Network Check ---
+check_network() {
+	echo "=== NETWORK CHECK ==="
+
+	if ping -c 1 -W 2 8.8.8.8 > /dev/null 2>&1
+	then
+		echo "You are online"
+	else
+		echo "WARNING: No ping reply, you may be offline"
+	fi
+}
+
 # --- GUI Menu ---
 while true
 do
-	CHOICE=$(zenity --list --title="System Health" --height=300 --column="Option" "Check Memory" "Check Disk" "Archive Files" "Run Everything" "Exit")
+	CHOICE=$(zenity --list --title="System Health" --height=350 --column="Option" "Check Memory" "Check Disk" "Archive Files" "Check Network" "Run Everything" "Exit")
 
 	if [[ $CHOICE == "Check Memory" ]]
 	then
@@ -64,12 +78,20 @@ do
 	elif [[ $CHOICE == "Archive Files" ]]
 	then
 		RESULT=$(archive_files)
+	elif [[ $CHOICE == "Check Network" ]]
+	then
+		RESULT=$(check_network)
 	elif [[ $CHOICE == "Run Everything" ]]
 	then
-		RESULT=$(check_memory; check_disk; archive_files)
+		RESULT=$(check_memory; check_disk; archive_files; check_network)
 	else
 		break
 	fi
 
-	zenity --info --width=400 --text="$RESULT"
+	if [[ $RESULT == *WARNING* ]]
+	then
+		zenity --warning --width=400 --text="$RESULT"
+	else
+		zenity --info --width=400 --text="$RESULT"
+	fi
 done
