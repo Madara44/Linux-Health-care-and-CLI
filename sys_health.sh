@@ -22,7 +22,7 @@ check_disk() {
 	echo "=== Disk Check ==="
 	DISK_SPC=$(df -h | egrep -v 'none | /dev | rootfs' | grep "/mnt/c" | awk '{print $5}' | tr -d %)
 
-	if [[ $DISK_SPC -lt $DISK_LIMIT ]]
+	if [[ $DISK_SPC -gt $DISK_LIMIT ]]
 	then
 		echo "WARNING: Disk usage is above $DISK_LIMIT"
 	else
@@ -30,5 +30,25 @@ check_disk() {
 	fi
 }
 
+# --- 3. Archive Files ---
+archive_files() {
+	echo === "ARCHIVING FILES ==="
+
+	mkdir -p $BASE1/archive
+
+	for i in $(find $BASE -maxdepth $DEPTH -type f -size +200c)
+	do
+		if [[ -f $BASE1/archive/$(basename $i) ]]
+		then
+			echo "Already copied: $i"
+		else
+			cp $i $BASE1/archive
+			echo "copied $i"
+		fi
+	done
+}
+
 check_memory
 check_disk
+archive_files
+
