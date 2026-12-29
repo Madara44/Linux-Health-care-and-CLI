@@ -1,22 +1,25 @@
-# Linux Health Check CLI
+# Linux Health Check
 
-A simple Bash script to check system health, built on WSL Ubuntu.
-
-## Files
-
-- `sys_health.sh` - main script
-- `config.conf` - settings
-- `test_files/` - sample logs for testing
+A simple Bash script with a GUI menu to check system health, built on WSL Ubuntu.
 
 ## Features
 
-- Memory check: shows free RAM in GB and warns if it is below the limit
+- Memory check: warns if free RAM is below the limit
 - Disk check: warns if C: drive usage is above the limit
 - Archive: copies files over 200 bytes into `archive/` and skips ones already there
+- GUI menu made with `zenity`
+
+## Requirements
+
+```bash
+sudo apt update && sudo apt install zenity
+```
+
+The GUI needs WSL with GUI support (WSLg).
 
 ## Config
 
-Set these in `config.conf`, using your own paths:
+Create a `config.conf` file in the project folder, using your own paths:
 
 ```bash
 BASE=/home/your-name/projects/sys-health-cli/test_files
@@ -26,9 +29,9 @@ MEM_LIMIT=1
 DISK_LIMIT=80
 ```
 
-## Run
+`BASE` is the folder to search. Create it and put your files there.
 
-Run from inside the project folder:
+## Run
 
 ```bash
 bash sys_health.sh
@@ -36,8 +39,8 @@ bash sys_health.sh
 
 ## Menu
 
-1. Check Memory
-2. Check Disk
-3. Archive Files
-4. Run Everything
-5. Exit
+- Check Memory
+- Check Disk
+- Archive Files
+- Run Everything
+- Exit
