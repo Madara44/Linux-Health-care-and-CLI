@@ -6,19 +6,25 @@ A simple Bash script to check system health, built on WSL Ubuntu.
 
 - `sys_health.sh` - main script
 - `config.conf` - settings
+- `test_files/` - sample logs for testing
 
 ## Features
 
 - Memory check: shows free RAM in GB and warns if it is below the limit
-- Disk check: shows C: drive usage and warns if it is above the limit
+- Disk check: shows a warning if C: drive usage is above the limit
+- Archive: copies files over 200 bytes into `archive/` and skips unchanged copies
 
 ## Config
 
-Set the limits in `config.conf`:
+Set these in `config.conf`, using your own paths:
 
 ```bash
-MEM_LIMIT=1      # minimum free RAM in GB
-DISK_LIMIT=80    # maximum C: drive usage in %
+BASE=/home/your-name/projects/sys-health-cli/test_files
+BASE1=/home/your-name/projects/sys-health-cli
+DEPTH=1
+RUN=0
+MEM_LIMIT=1
+DISK_LIMIT=80
 ```
 
 ## Run
