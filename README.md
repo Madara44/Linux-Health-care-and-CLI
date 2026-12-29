@@ -24,7 +24,7 @@ Create a `config.conf` file in the project folder, using your own paths:
 ```bash
 BASE=/home/your-name/projects/sys-health-cli/test_files
 BASE1=/home/your-name/projects/sys-health-cli
-DEPTH=1
+DEPTH=0
 MEM_LIMIT=1
 DISK_LIMIT=80
 ```
