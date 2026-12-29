@@ -46,9 +46,35 @@ archive_files() {
 			echo "copied $i"
 		fi
 	done
-}
+} 
 
-check_memory
-check_disk
-archive_files
 
+# --- Main Menu ---
+echo "1. Check Memory"
+echo "2. Check Disk"
+echo "3. Archive Files"
+echo "4. Run Everything"
+echo "5. Exit"
+
+read -p "Enter choice [1-5]: " CHOICE
+
+if [[ $CHOICE == 1 ]]
+then
+	check_memory
+elif [[ $CHOICE == 2 ]]
+then
+	check_disk
+elif [[ $CHOICE == 3 ]]
+then
+	archive_files
+elif [[ $CHOICE == 4 ]]
+then
+	check_memory
+	check_disk
+	archive_files
+elif [[ $CHOICE == 5 ]]
+then
+	echo "Exiting..."
+else
+	echo "Invalid choice"
+fi
