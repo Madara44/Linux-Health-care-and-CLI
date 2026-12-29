@@ -49,32 +49,27 @@ archive_files() {
 } 
 
 
-# --- Main Menu ---
-echo "1. Check Memory"
-echo "2. Check Disk"
-echo "3. Archive Files"
-echo "4. Run Everything"
-echo "5. Exit"
 
-read -p "Enter choice [1-5]: " CHOICE
+# --- GUI Menu ---
+while true
+do
+	CHOICE=$(zenity --list --title="System Health" --height=300 --column="Option" "Check Memory" "Check Disk" "Archive Files" "Run Everything" "Exit")
 
-if [[ $CHOICE == 1 ]]
-then
-	check_memory
-elif [[ $CHOICE == 2 ]]
-then
-	check_disk
-elif [[ $CHOICE == 3 ]]
-then
-	archive_files
-elif [[ $CHOICE == 4 ]]
-then
-	check_memory
-	check_disk
-	archive_files
-elif [[ $CHOICE == 5 ]]
-then
-	echo "Exiting..."
-else
-	echo "Invalid choice"
-fi
+	if [[ $CHOICE == "Check Memory" ]]
+	then
+		RESULT=$(check_memory)
+	elif [[ $CHOICE == "Check Disk" ]]
+	then
+		RESULT=$(check_disk)
+	elif [[ $CHOICE == "Archive Files" ]]
+	then
+		RESULT=$(archive_files)
+	elif [[ $CHOICE == "Run Everything" ]]
+	then
+		RESULT=$(check_memory; check_disk; archive_files)
+	else
+		break
+	fi
+
+	zenity --info --width=400 --text="$RESULT"
+done
