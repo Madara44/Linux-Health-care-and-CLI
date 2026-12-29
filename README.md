@@ -10,13 +10,15 @@ A simple Bash script to check system health, built on WSL Ubuntu.
 ## Features
 
 - Memory check: shows free RAM in GB and warns if it is below the limit
+- Disk check: shows C: drive usage and warns if it is above the limit
 
 ## Config
 
-Set the RAM limit (in GB) in `config.conf`:
+Set the limits in `config.conf`:
 
 ```bash
-MEM_LIMIT=1
+MEM_LIMIT=1      # minimum free RAM in GB
+DISK_LIMIT=80    # maximum C: drive usage in %
 ```
 
 ## Run
